@@ -117,14 +117,13 @@ graph TD
     F --> G["Hardware Virtualization"]
     G --> H["KVM (Linux)"]
     G --> I["HVF (macOS)"]
-    G --> J["Windows — planned"]
 ```
 
 ### What Makes This Different
 
 **1. It's a library, not a service.** You embed it into your application. There's no daemon to manage, no REST API to configure, no cloud account to create.
 
-**2. It runs on your machine.** Your code never leaves your hardware. On macOS, it uses Apple's Hypervisor.framework (HVF) and is production-ready today. Linux (KVM) support is in active development with the same architecture. Windows support is planned.
+**2. It runs on your machine.** Your code never leaves your hardware. On macOS it uses Apple's Hypervisor.framework (HVF), and on Linux it uses KVM; both are supported with the same architecture.
 
 **3. It speaks OCI natively.** Nanosandbox pulls container images from Docker Hub, GHCR, or any OCI-compliant registry. No Docker daemon required. No containerd. The image layers are extracted, merged into a root filesystem, and passed directly to the microVM.
 
@@ -264,21 +263,19 @@ Let's be concrete about what each approach protects against:
 | Supply chain (malicious deps) | Vulnerable | Contained | Contained | Contained | Contained |
 | Code leaves your machine | No | No | No | **Yes** | **No** |
 | Works on macOS (native) | Yes | Via VM | No | N/A (cloud) | **Yes (HVF)** |
-| Works on Linux (native) | Yes | Yes | Yes | N/A (cloud) | In development (KVM) |
-| Works on Windows (native) | Yes | Via WSL | No | N/A (cloud) | Planned |
+| Works on Linux (native) | Yes | Yes | Yes | N/A (cloud) | **Yes (KVM)** |
 
 The critical column is the second one. Containers protect against simple escapes but fall apart against kernel-level attacks — the exact kind of attacks that matter when running untrusted, AI-generated code.
 
-> **Note**: Nanosandbox is production-ready on macOS today. Linux (KVM) support is in active development with the same architecture. Windows support is planned.
+> **Note**: Nanosandbox is production-ready on macOS (HVF) and Linux (KVM).
 
 ---
 
 ## The Road Ahead
 
-Nanosandbox is production-ready on macOS with HVF today. Here's what's coming next:
+Nanosandbox is production-ready on macOS (HVF) and Linux (KVM). Here's what's coming next:
 
-- **Linux Runtime Hardening**: The KVM runtime is functional but still in active development. Reaching production-grade parity with the macOS runtime is a top priority.
-- **Windows Support**: We're planning Windows support. More details in our [What's Coming Next](/coming-soon/whats-coming-next) post.
+- **Linux Parity**: The KVM runtime is live-verified on x86_64; arm64 uses the same code path.
 
 ---
 
