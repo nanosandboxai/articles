@@ -7,6 +7,7 @@ All content uses YAML frontmatter with `type: article`, `type: coming-soon`, or 
 ## Articles
 
 - [How We See Sandboxing Today](articles/how-we-see-sandboxing-today.md) — A deep dive into why containers aren't enough for autonomous AI agents, what the sandboxing landscape looks like today, and how microVM-based isolation with a dedicated kernel changes the game.
+- [Every Language, Every Agent, Real Walls: Nanosandbox v0.3.0](articles/every-language-every-agent-v0-3-0.md) — What v0.3.0 adds: eight language SDKs, more code agents, and the same microVM walls around all of them.
 
 ## Coming Soon
 
