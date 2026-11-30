@@ -1,3 +1,35 @@
 {
-  "posts": {}
+  "version": 1,
+  "posts": {
+    "announce-sandboxing-article.md": {
+      "linkedin": {
+        "status": "skipped",
+        "reason": "pre-existing"
+      },
+      "x": {
+        "status": "skipped",
+        "reason": "pre-existing"
+      }
+    },
+    "v0.3.0-01-announce.md": {
+      "linkedin": {
+        "status": "already-posted",
+        "published_at": "2026-11-27T00:00:00Z"
+      },
+      "x": {
+        "status": "already-posted",
+        "published_at": "2026-11-27T00:00:00Z"
+      }
+    },
+    "v0.3.0-02-sdks.md": {
+      "linkedin": {
+        "status": "already-posted",
+        "published_at": "2026-11-27T00:00:00Z"
+      },
+      "x": {
+        "status": "already-posted",
+        "published_at": "2026-11-27T00:00:00Z"
+      }
+    }
+  }
 }
